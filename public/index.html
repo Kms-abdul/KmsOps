@@ -8,16 +8,11 @@
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
-  <link rel="stylesheet" href="/css/world.css">
+  <link rel="stylesheet" href="/css/pro.css">
 </head>
 <body>
-  <div class="bg-scene" aria-hidden="true">
-    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-    <div class="grid-floor"></div>
-  </div>
-
   <header class="nav" id="nav">
     <div class="container nav-inner">
       <a href="/" class="logo" id="logo"><img class="logo-mark" src="/img/logo-mark.svg" alt=""><span class="logo-text"><b>KMS <span class="brand-hl">Ops</span></b><small>Key Management Solutions</small></span></a>
@@ -45,28 +40,27 @@
             <a href="#products" class="btn btn-primary" id="ctaPrimary"></a>
             <a href="#contact" class="btn btn-ghost" id="ctaSecondary"></a>
           </div>
-          <div class="hero-trust reveal" id="heroTrust"></div>
         </div>
-        <div class="hero-visual" id="heroVisual">
-          <canvas id="orbit" aria-hidden="true"></canvas>
-          <div class="float-stack" id="floatStack">
-            <div class="kms-core" aria-hidden="true">
-              <span class="core-wave"></span><span class="core-wave w2"></span><span class="core-wave w3"></span>
-              <span class="core-ring"></span>
-              <div class="core-orb">
-                <img src="/img/logo-mark.svg" alt="">
-                <b class="core-text"><span>K</span><span>M</span><span>S</span></b>
-                <small>Key Management<br>Solutions</small>
-              </div>
-            </div>
-            <div class="fcard fc1"><span class="fc-ico">🍽️</span><div><b>128</b><small>Orders today</small></div><i class="spark"></i></div>
-            <div class="fcard fc2"><span class="fc-ico">💳</span><div><b>Payroll</b><small>Processed ✓</small></div></div>
-            <div class="fcard fc3"><span class="fc-ico">🧾</span><div><b>ITR filed</b><small>Refund tracked</small></div></div>
-            <div class="fcard fc4"><span class="fc-ico">📦</span><div><b>Auto re-order</b><small>PO sent to supplier</small></div></div>
+        <div class="hero-panel reveal" aria-hidden="true">
+          <div class="hp-head"><b>Operations overview</b><span class="hp-live">All systems running</span></div>
+          <div class="hp-tiles">
+            <div class="hp-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><div><b>128 orders</b><small>Billed today</small></div></div>
+            <div class="hp-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><div><b>Payroll</b><small>Processed on time</small></div></div>
+            <div class="hp-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14l2 2 4-4"/></svg><div><b>ITR filed</b><small>Refund tracked</small></div></div>
+            <div class="hp-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg><div><b>Auto re-order</b><small>PO sent to supplier</small></div></div>
+          </div>
+          <div class="hp-chart">
+            <div class="hp-chart-head"><b>Tasks automated</b><span>This week</span></div>
+            <div class="hp-bars"><span style="height:46%"></span><span style="height:58%"></span><span style="height:52%"></span><span style="height:70%"></span><span style="height:64%"></span><span class="on" style="height:92%"></span><span style="height:38%"></span></div>
+            <div class="hp-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
           </div>
         </div>
       </div>
-      <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats-band">
+      <div class="container stats" id="stats"></div>
     </section>
 
     <!-- PRODUCTS -->
@@ -80,11 +74,6 @@
         <div class="chips reveal" id="productFilters"></div>
         <div class="product-grid" id="productGrid"></div>
       </div>
-    </section>
-
-    <!-- STATS -->
-    <section class="stats-band">
-      <div class="container stats" id="stats"></div>
     </section>
 
     <!-- SERVICES -->
@@ -140,13 +129,7 @@
           <span class="eyebrow">Customers</span>
           <h2>Trusted by people who <em>run things</em></h2>
         </div>
-        <div class="carousel3d" id="carousel">
-          <div class="ring" id="ring"></div>
-        </div>
-        <div class="carousel-ctrl">
-          <button class="round" id="prevT" aria-label="Previous">‹</button>
-          <button class="round" id="nextT" aria-label="Next">›</button>
-        </div>
+        <div class="testimonial-grid" id="testimonialGrid"></div>
       </div>
     </section>
 
@@ -210,7 +193,6 @@
   </a>
 
   <script src="/js/common.js"></script>
-  <script src="/js/world.js"></script>
   <script src="/js/site.js"></script>
 </body>
 </html>

@@ -34,20 +34,9 @@
 
   const images = [p.coverImage, ...(p.gallery || [])].filter(u => safeUrl(u)).filter((u, i, a) => a.indexOf(u) === i);
 
-  // 3D device stage — cover image with gallery images fanned behind it
+  // Cover image
   const device = $('#device');
-  const behind = images.slice(1, 3).map((u, i) => `<div class="layer l${i + 1}"><img src="${safeUrl(u)}" alt=""></div>`).join('');
-  device.innerHTML = `${behind}<div class="layer front">${images[0] ? `<img src="${safeUrl(images[0])}" alt="${esc(p.name)}">` : `<div class="pcard-media">${KMS.mockup()}</div>`}</div>`;
-  const stage = $('#deviceStage');
-  if (!KMS.reducedMotion) {
-    stage.addEventListener('pointermove', e => {
-      const r = stage.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      device.style.transform = `rotateY(${-14 + x * 18}deg) rotateX(${8 - y * 14}deg)`;
-    });
-    stage.addEventListener('pointerleave', () => (device.style.transform = ''));
-  }
-
+  device.innerHTML = `<div class="layer front">${images[0] ? `<img src="${safeUrl(images[0])}" alt="${esc(p.name)}">` : `<div class="pcard-media">${KMS.mockup()}</div>`}</div>`;
   // Features
   const feats = p.features || [];
   if (feats.length) {
@@ -98,7 +87,6 @@
           <div><span class="cat">${esc(o.category)}</span><h3>${esc(o.name)}</h3></div></div>
           <p>${esc(o.tagline)}</p><span class="more">Explore <i>→</i></span></div></a>`;
     }).join('');
-    $$('#pOthers .pcard').forEach(el => KMS.tilt(el, 7));
   } else $('#pOtherSec').remove();
 
   KMS.reveal();
