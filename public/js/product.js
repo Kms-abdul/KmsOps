@@ -25,7 +25,7 @@
   const demoHref = `/?interest=${encodeURIComponent(p.name)}#contact`;
   $('#pDemoBtn').href = demoHref;
   $('#navDemo').href = demoHref;
-  $('#pIcon').textContent = p.icon || '◆';
+  $('#pIcon').textContent = (p.name || '?').trim()[0];
   $('#pCat').textContent = p.category || '';
   $('#pName').textContent = p.name;
   $('#pTagline').textContent = p.tagline || '';
@@ -83,7 +83,7 @@
       return `<a class="pcard reveal" href="/product/${encodeURIComponent(o.slug)}" style="--c:${KMS.color(o.accent)}">
         <span class="glare"></span>
         <div class="pcard-media">${img ? `<img src="${img}" alt="" loading="lazy">` : KMS.mockup()}</div>
-        <div class="pcard-body"><div class="pcard-top"><span class="app-icon">${esc(o.icon || '◆')}</span>
+        <div class="pcard-body"><div class="pcard-top"><span class="app-icon">${esc((o.name || '?').trim()[0])}</span>
           <div><span class="cat">${esc(o.category)}</span><h3>${esc(o.name)}</h3></div></div>
           <p>${esc(o.tagline)}</p><span class="more">Explore <i>→</i></span></div></a>`;
     }).join('');

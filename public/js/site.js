@@ -31,6 +31,18 @@
   $('#ctaSecondary').textContent = s.heroCtaSecondary || 'Talk to an Expert';
   // ---------- Products ----------
   const products = c.products || [];
+
+  // Index beside the headline: every application, then the services in one line
+  const heroIndex = $('#heroIndex');
+  if (heroIndex) {
+    const apps = sections.products === false ? [] : products;
+    const svc = sections.services === false ? [] : (c.services || []);
+    $('#heroApps').innerHTML = apps.map(p => `<li><a href="/product/${encodeURIComponent(p.slug)}">
+      <b>${esc(p.name)}</b><span>${esc(p.category)}</span><i>→</i></a></li>`).join('');
+    $('#heroServices').innerHTML = svc.length ? `<span>Business services</span>${svc.map(x => esc(x.title)).join(', ')}` : '';
+    if (!apps.length) $('.hi-head', heroIndex).remove();
+    if (!apps.length && !svc.length) heroIndex.remove();
+  }
   const grid = $('#productGrid');
   if (grid) {
     const cats = [...new Set(products.map(p => p.category).filter(Boolean))];
@@ -56,7 +68,7 @@
           ${img ? `<img src="${img}" alt="${esc(p.name)} screenshot" loading="lazy">` : KMS.mockup()}
         </div>
         <div class="pcard-body">
-          <div class="pcard-top"><span class="app-icon">${esc(p.icon || '◆')}</span>
+          <div class="pcard-top"><span class="app-icon">${esc((p.name || '?').trim()[0])}</span>
             <div><span class="cat">${esc(p.category)}</span><h3>${esc(p.name)}</h3></div></div>
           <p>${esc(p.tagline)}</p>
           <ul>${(p.features || []).slice(0, 4).map(f => `<li>${esc(f)}</li>`).join('')}</ul>
@@ -70,8 +82,7 @@
   const statsEl = $('#stats');
   if ((c.stats || []).length) {
     statsEl.style.setProperty('--n', Math.min(c.stats.length, 4));
-    statsEl.innerHTML = c.stats.map(x => `<div class="stat"><b data-count="${esc(x.value)}" data-suffix="${esc(x.suffix)}">0</b><span>${esc(x.label)}</span></div>`).join('');
-    countUp(statsEl);
+    statsEl.innerHTML = c.stats.map(x => `<div class="stat"><b>${esc(x.value)}${esc(x.suffix)}</b><span>${esc(x.label)}</span></div>`).join('');
   } else statsEl.closest('.stats-band').remove();
 
   // ---------- Services ----------
@@ -116,7 +127,8 @@
   // ---------- Testimonials ----------
   const tg = $('#testimonialGrid');
   if (tg) {
-    const ts = c.testimonials || [];
+    // sample entries from the starter content are never shown to visitors
+    const ts = (c.testimonials || []).filter(t => !/sample testimonial|replace this with/i.test(`${t.company} ${t.quote}`));
     if (!ts.length) $('#testimonials').remove();
     else {
       tg.innerHTML = ts.map(t => {
@@ -136,10 +148,10 @@
   // ---------- Contact ----------
   const cl = $('#contactLines');
   if (cl) cl.innerHTML = [
-    s.email && `<li><a href="mailto:${esc(s.email)}">✉️ ${esc(s.email)}</a></li>`,
-    s.phone && `<li><a href="tel:${esc(s.phone.replace(/\s/g, ''))}">📞 ${esc(s.phone)}</a></li>`,
-    s.whatsapp && `<li><a href="https://wa.me/${esc(s.whatsapp.replace(/\D/g, ''))}" target="_blank" rel="noopener">💬 Chat on WhatsApp</a></li>`,
-    s.address && `<li><span>📍 ${esc(s.address)}</span></li>`
+    s.email && `<li><small>Email</small><a href="mailto:${esc(s.email)}">${esc(s.email)}</a></li>`,
+    s.phone && `<li><small>Phone</small><a href="tel:${esc(s.phone.replace(/\s/g, ''))}">${esc(s.phone)}</a></li>`,
+    s.whatsapp && `<li><small>WhatsApp</small><a href="https://wa.me/${esc(s.whatsapp.replace(/\D/g, ''))}" target="_blank" rel="noopener">Chat with us</a></li>`,
+    s.address && `<li><small>Office</small><span>${esc(s.address)}</span></li>`
   ].filter(Boolean).join('');
   const sel = $('#interestSelect');
   if (sel) {
@@ -154,25 +166,6 @@
   KMS.reveal();
 
   // ===== helpers =====
-  function countUp(root) {
-    const els = $$('[data-count]', root);
-    const run = el => {
-      const target = parseFloat(el.dataset.count);
-      const suffix = el.dataset.suffix || '';
-      if (isNaN(target) || reducedMotion) return (el.textContent = el.dataset.count + suffix);
-      const dec = (el.dataset.count.split('.')[1] || '').length;
-      const t0 = performance.now();
-      const tick = now => {
-        const k = Math.min((now - t0) / 1600, 1);
-        el.textContent = (target * (1 - Math.pow(1 - k, 3))).toFixed(dec) + suffix;
-        if (k < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    };
-    const io = new IntersectionObserver(en => en.forEach(e => { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } }), { threshold: .5 });
-    els.forEach(el => io.observe(el));
-  }
-
   function setupForm() {
     const form = $('#contactForm');
     if (!form) return;
